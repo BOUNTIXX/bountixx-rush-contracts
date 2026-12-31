@@ -33,8 +33,8 @@ $wasmPath = Join-Path $workspaceRoot "target\wasm32v1-none\release\rush_vault.wa
 
 Push-Location $workspaceRoot
 try {
-  & stellar contract build --optimize=false
-  if ($LASTEXITCODE -ne 0) { throw "Soroban build failed." }
+  & cargo build --release --target wasm32v1-none --locked
+  if ($LASTEXITCODE -ne 0) { throw "Contract build failed." }
 } finally {
   Pop-Location
 }
@@ -65,21 +65,13 @@ $contractId = & stellar contract deploy `
   --source-account $AdminIdentity `
   --rpc-url $RpcUrl `
   --network-passphrase $NetworkPassphrase `
-  --alias bountixx-rush-vault
+  --alias bountixx-rush-vault `
+  -- `
+  --admin $AdminAddress `
+  --verifier $VerifierAddress
 if ($LASTEXITCODE -ne 0 -or -not $contractId) { throw "Contract deployment failed." }
 
 $contractId = $contractId.Trim()
 Write-Host "Deployed contract ID: $contractId"
 
-& stellar contract invoke `
-  --id $contractId `
-  --source-account $AdminIdentity `
-  --rpc-url $RpcUrl `
-  --network-passphrase $NetworkPassphrase `
-  --send yes `
-  -- initialize `
-  --admin $AdminAddress `
-  --verifier $VerifierAddress
-if ($LASTEXITCODE -ne 0) { throw "Contract deployment succeeded but initialize failed. Do not fund this contract until initialization is resolved." }
-
-Write-Host "Rush Vault initialized on Stellar Testnet. Record the contract ID, initialization transaction, artifact hash, admin address, and verifier address in a release note."
+Write-Host "Rush Vault deployed on Stellar Testnet with its admin and verifier set. Record the contract ID, transactions, artifact hash, admin address, and verifier address in a release note."

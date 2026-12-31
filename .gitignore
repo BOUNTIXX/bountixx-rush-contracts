@@ -4,3 +4,7 @@ target
 # Local settings
 .soroban
 .stellar
+
+# Private output of scripts/testnet.mjs setup
+.env*
+!.env.example
