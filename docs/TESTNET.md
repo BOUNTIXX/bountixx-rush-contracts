@@ -44,6 +44,8 @@ unless you add `-Execute -Confirmation DEPLOY_TESTNET`.
 
 ## Releases
 
+- [2026-12-31](TESTNET_RELEASE_2026-12-31.md): the current contract, with a full run of
+  a paid prize and a refunded one.
 - [2026-11-08](TESTNET_RELEASE_2026-11-08.md): the first vault. It used an earlier
   version of the contract with a separate `initialize` call.
 

@@ -53,7 +53,8 @@ cargo test --locked
 cargo build --release --target wasm32v1-none --locked
 ```
 
-To see it work on the real test network, or to deploy your own vault, see
+The [2026-12-31 release note](docs/TESTNET_RELEASE_2026-12-31.md) links a real Testnet
+prize being locked, paid and refunded. To run that yourself, or to deploy your own vault, see
 [docs/TESTNET.md](docs/TESTNET.md).
 
 ## The other repositories
