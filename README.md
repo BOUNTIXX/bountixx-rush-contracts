@@ -45,6 +45,17 @@ Mainnet deployment.
 - Every refusal has a numbered error (`Error` in `src/lib.rs`), so clients can
   explain it.
 
+A campaign has exactly one ending: paid once, or refunded once — never both.
+
+```mermaid
+stateDiagram-v2
+    [*] --> Funded: sponsor calls fund()
+    Funded --> Settled: verifier calls settle() before the deadline
+    Funded --> Refunded: sponsor calls refund() from the deadline
+    Settled --> [*]
+    Refunded --> [*]
+```
+
 ## What it trusts
 
 The contract does not judge code or answers. The verifier does that off-chain and
