@@ -58,7 +58,7 @@ another campaign's ID with a different amount or token. No sponsor loses money, 
 the app, SDK and verifier all refuse a vault record that does not match the published
 rules, but that campaign would need a new ID.
 
-## Build and test
+## Quick start
 
 ```bash
 rustup target add wasm32v1-none
